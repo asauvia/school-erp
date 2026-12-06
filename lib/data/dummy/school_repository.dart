@@ -17,7 +17,11 @@ abstract class SchoolRepository {
   Future<void> deleteStaff(String id);
 
   Future<List<ClassEntity>> getClasses();
+  Future<ClassEntity> createClass(ClassEntity classEntity);
+  Future<ClassEntity> updateClass(ClassEntity classEntity);
   Future<List<SubjectEntity>> getSubjects();
+  Future<SubjectEntity> createSubject(SubjectEntity subjectEntity);
+  Future<SubjectEntity> updateSubject(SubjectEntity subjectEntity);
   
   Future<List<Attendance>> getAttendance(String className, String section, DateTime date);
   Future<void> submitAttendance(List<Attendance> records);

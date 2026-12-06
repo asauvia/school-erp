@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/teacher_access_helper.dart';
 import '../../../../../core/widgets/app_widgets.dart';
 import '../../../../../data/dummy/dummy_models.dart';
 import '../../../bloc/teaching_cubit.dart';
@@ -117,18 +118,29 @@ class _MarksManagementPageState extends State<MarksManagementPage> {
         }
         final data = state as TeachingLoaded;
 
+        final allowedNames = widget.isTeacher ? TeacherAccessHelper.assignedClassNames(context) : <String>{};
+        final visibleExams = widget.isTeacher
+            ? data.exams.where((e) => allowedNames.contains(e.className)).toList()
+            : data.exams;
+
         // Auto-select defaults
-        if (_selectedExamId.isEmpty && data.exams.isNotEmpty) {
-          _selectedExamId = data.exams.first.id;
+        if ((_selectedExamId.isEmpty || !visibleExams.any((e) => e.id == _selectedExamId)) &&
+            visibleExams.isNotEmpty) {
+          _selectedExamId = visibleExams.first.id;
         }
         if (_selectedSubject.isEmpty && data.subjects.isNotEmpty) {
           _selectedSubject = data.subjects.first.name;
         }
 
-        // Filtered students (Class 8 only for demo)
-        final students = data.students
-            .where((s) => s.className == 'Class 8')
-            .toList()
+        final selectedExam = visibleExams.where((e) => e.id == _selectedExamId).firstOrNull;
+        final students = data.students.where((s) {
+          final matchesExamClass = selectedExam == null || s.className == selectedExam.className;
+          if (!matchesExamClass) return false;
+          if (widget.isTeacher) {
+            return TeacherAccessHelper.canAccessStudent(context, s);
+          }
+          return true;
+        }).toList()
           ..sort((a, b) => a.rollNumber.compareTo(b.rollNumber));
 
         _initControllers(students, data.marks);
@@ -161,7 +173,7 @@ class _MarksManagementPageState extends State<MarksManagementPage> {
                         value: _selectedExamId,
                         decoration: const InputDecoration(labelText: 'Exam'),
                         isExpanded: true,
-                        items: data.exams
+                        items: visibleExams
                             .map((e) => DropdownMenuItem(
                                   value: e.id,
                                   child: Text(e.name,
@@ -251,10 +263,10 @@ class _MarksManagementPageState extends State<MarksManagementPage> {
                               child: Row(
                                 children: [
                                   // Avatar
-                                  CircleAvatar(
+                                  AppAvatar(
+                                    imageUrl: s.profileImage,
+                                    name: s.name,
                                     radius: 18,
-                                    backgroundImage:
-                                        NetworkImage(s.profileImage),
                                   ),
                                   const SizedBox(width: 10),
 

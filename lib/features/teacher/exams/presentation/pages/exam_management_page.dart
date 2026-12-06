@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/teacher_access_helper.dart';
 import '../../../../../core/widgets/app_widgets.dart';
 import '../../../../../data/dummy/dummy_models.dart';
 import '../../../bloc/teaching_cubit.dart';
@@ -34,7 +35,11 @@ class _ExamManagementPageState extends State<ExamManagementPage> {
   void _showScheduleSheet(BuildContext context, TeachingLoaded data) {
     final nameCtrl = TextEditingController();
     final formKey = GlobalKey<FormState>();
-    String selClass = data.classes.isNotEmpty ? data.classes.first.name : '';
+    final allowedNames = widget.isTeacher ? TeacherAccessHelper.assignedClassNames(context) : <String>{};
+    final availableClasses = (widget.isTeacher && allowedNames.isNotEmpty)
+        ? data.classes.where((c) => allowedNames.contains(c.name)).toList()
+        : data.classes;
+    String selClass = availableClasses.isNotEmpty ? availableClasses.first.name : '';
     List<String> selSubjects = [];
     DateTime examDate = DateTime.now().add(const Duration(days: 7));
     String selStatus = 'Upcoming';
@@ -104,7 +109,7 @@ class _ExamManagementPageState extends State<ExamManagementPage> {
                         child: DropdownButtonFormField<String>(
                           value: selClass,
                           decoration: const InputDecoration(labelText: 'Class'),
-                          items: data.classes
+                          items: availableClasses
                               .map((c) => DropdownMenuItem(
                                     value: c.name,
                                     child: Text(c.name,
@@ -241,10 +246,14 @@ class _ExamManagementPageState extends State<ExamManagementPage> {
           return Scaffold(body: Center(child: Text(state.message)));
         }
         final data = state as TeachingLoaded;
-        final filtered = _filtered(data.exams);
+        final allowedNames = widget.isTeacher ? TeacherAccessHelper.assignedClassNames(context) : <String>{};
+        final scopedExams = widget.isTeacher
+            ? data.exams.where((e) => allowedNames.contains(e.className)).toList()
+            : data.exams;
+        final filtered = _filtered(scopedExams);
 
         // Upcoming countdown
-        final upcoming = data.exams
+        final upcoming = scopedExams
             .where((e) => e.status == 'Upcoming')
             .toList()
           ..sort((a, b) => a.date.compareTo(b.date));

@@ -57,7 +57,7 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> with SingleTick
             color: AppColors.primary.withOpacity(0.05),
             child: Row(
               children: [
-                CircleAvatar(radius: 40, backgroundImage: NetworkImage(st.profileImage)),
+                AppAvatar(imageUrl: st.profileImage, name: st.name, radius: 40),
                 AppSpacing.horizontalMd,
                 Expanded(
                   child: Column(

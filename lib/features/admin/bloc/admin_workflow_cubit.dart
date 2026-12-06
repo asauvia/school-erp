@@ -131,17 +131,76 @@ class AdminWorkflowCubit extends Cubit<AdminWorkflowState> {
   }
 
   // Teacher Salaries
-  Future<void> createTeacherSalary(TeacherSalary salary) async {
+  Future<bool> createTeacherSalary(TeacherSalary salary) async {
     try {
-      await _repo.createTeacherSalary(salary);
       if (state is AdminWorkflowLoaded) {
         final current = state as AdminWorkflowLoaded;
+        final isDuplicate = current.salaries.any(
+          (s) =>
+              s.teacherId == salary.teacherId &&
+              s.month.trim().toLowerCase() == salary.month.trim().toLowerCase(),
+        );
+        if (isDuplicate) {
+          return false;
+        }
+        await _repo.createTeacherSalary(salary);
         final updatedSalaries = List<TeacherSalary>.from(current.salaries)..insert(0, salary);
         emit(current.copyWith(salaries: updatedSalaries));
+        return true;
       }
+      await _repo.createTeacherSalary(salary);
+      return true;
     } catch (e) {
       emit(AdminWorkflowFailure(e.toString()));
+      return false;
     }
+  }
+
+  Future<int> processUpcomingMonthSalaries({
+    required String month,
+    required List<Teacher> selectedTeachers,
+    required double basicSalary,
+    required double allowances,
+    required double deductions,
+    required String paymentMode,
+    required bool generateSlips,
+  }) async {
+    if (state is! AdminWorkflowLoaded) return 0;
+    final current = state as AdminWorkflowLoaded;
+    int createdCount = 0;
+    final List<TeacherSalary> newlyAdded = [];
+
+    for (final teacher in selectedTeachers) {
+      final exists = current.salaries.any(
+        (s) =>
+            s.teacherId == teacher.id &&
+            s.month.trim().toLowerCase() == month.trim().toLowerCase(),
+      );
+      if (exists) continue;
+
+      final salary = TeacherSalary(
+        id: 'SAL${DateTime.now().millisecondsSinceEpoch}_${teacher.id}',
+        teacherId: teacher.id,
+        teacherName: teacher.name,
+        designation: teacher.designation,
+        month: month,
+        basicSalary: basicSalary,
+        allowances: allowances,
+        deductions: deductions,
+        status: 'Pending',
+        paymentMode: paymentMode,
+        slipGenerated: generateSlips,
+        remarks: 'Upcoming month payroll ($month)',
+      );
+      await _repo.createTeacherSalary(salary);
+      newlyAdded.add(salary);
+      createdCount++;
+    }
+
+    if (newlyAdded.isNotEmpty) {
+      emit(current.copyWith(salaries: [...newlyAdded, ...current.salaries]));
+    }
+    return createdCount;
   }
 
   Future<void> updateTeacherSalary(TeacherSalary salary) async {

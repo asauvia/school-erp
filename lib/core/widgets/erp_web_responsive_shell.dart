@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/school_screens.dart';
 import '../theme/app_colors.dart';
+import 'app_widgets.dart';
 
 class ErpNavItem {
   final String label;
@@ -62,53 +63,68 @@ class ErpWebResponsiveShell extends StatelessWidget {
             ),
             child: Column(
               children: [
-                // Brand Header
+                // Brand Header (keep Staff sidebar clean without excessive VidyaOne branding)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 22, 20, 16),
                   child: Row(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          'assets/appicon.png',
-                          width: 56,
-                          height: 56,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
+                      if (roleLabel == 'Staff Portal')
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(Icons.badge_rounded, color: AppColors.primary, size: 24),
+                        )
+                      else
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            'assets/appicon.png',
                             width: 56,
                             height: 56,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(
-                              Icons.school,
-                              color: Colors.white,
-                              size: 28,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Icon(
+                                Icons.school,
+                                color: Colors.white,
+                                size: 28,
+                              ),
                             ),
                           ),
                         ),
-                      ),
                       const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'VidyaOne Sphere',
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              roleLabel == 'Staff Portal' ? 'Accounts & Staff' : 'VidyaOne Sphere',
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                          Text(
-                            roleLabel,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w600,
+                            Text(
+                              roleLabel,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -202,9 +218,10 @@ class ErpWebResponsiveShell extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          CircleAvatar(
-                            radius: 17,
-                            backgroundImage: NetworkImage(user.profileImage),
+                          AppAvatar(
+                            imageUrl: user.profileImage,
+                            name: user.name,
+                            radius: 18,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
@@ -229,11 +246,6 @@ class ErpWebResponsiveShell extends StatelessWidget {
                                 ),
                               ],
                             ),
-                          ),
-                          IconButton(
-                            tooltip: 'Switch Role',
-                            icon: const Icon(Icons.developer_mode, size: 18),
-                            onPressed: () => showDevRoleSwitcher(context),
                           ),
                           IconButton(
                             tooltip: 'Logout',

@@ -22,7 +22,6 @@ class _StaffDashboardPageState extends State<StaffDashboardPage> {
       appBar: AppBar(
         title: const Text('Staff Dashboard'),
         actions: [
-          IconButton(icon: const Icon(Icons.developer_mode), onPressed: () => showDevRoleSwitcher(context)),
           IconButton(icon: const Icon(Icons.person_outline), onPressed: () => showProfileSheetFromLegacy(context)),
         ],
       ),
@@ -33,7 +32,7 @@ class _StaffDashboardPageState extends State<StaffDashboardPage> {
           children: [
             Row(
               children: [
-                CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
+                AppAvatar(imageUrl: user.profileImage, name: user.name, radius: 24),
                 AppSpacing.horizontalMd,
                 Expanded(
                   child: Column(

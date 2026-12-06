@@ -11,6 +11,7 @@ class TeacherSalary extends Equatable {
   final double deductions;
   final String status; // 'Paid', 'Pending'
   final String paymentMode; // 'Bank Transfer', 'UPI', 'Cheque'
+  final bool slipGenerated;
   final String? transactionId;
   final DateTime? paidDate;
   final String? remarks;
@@ -26,6 +27,7 @@ class TeacherSalary extends Equatable {
     required this.deductions,
     required this.status,
     required this.paymentMode,
+    this.slipGenerated = false,
     this.transactionId,
     this.paidDate,
     this.remarks,
@@ -45,6 +47,7 @@ class TeacherSalary extends Equatable {
         deductions,
         status,
         paymentMode,
+        slipGenerated,
         transactionId,
         paidDate,
         remarks,
@@ -61,6 +64,7 @@ class TeacherSalary extends Equatable {
     double? deductions,
     String? status,
     String? paymentMode,
+    bool? slipGenerated,
     String? transactionId,
     DateTime? paidDate,
     String? remarks,
@@ -76,6 +80,7 @@ class TeacherSalary extends Equatable {
       deductions: deductions ?? this.deductions,
       status: status ?? this.status,
       paymentMode: paymentMode ?? this.paymentMode,
+      slipGenerated: slipGenerated ?? this.slipGenerated,
       transactionId: transactionId ?? this.transactionId,
       paidDate: paidDate ?? this.paidDate,
       remarks: remarks ?? this.remarks,

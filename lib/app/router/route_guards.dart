@@ -13,6 +13,7 @@ class RouteGuards {
     if (user.role != targetRole) {
       // If mismatch, redirect to user's home dashboard
       if (user.role == 'admin') return RouteNames.adminDashboard;
+      if (user.role == 'principal') return RouteNames.principalAcademics;
       if (user.role == 'teacher') return RouteNames.teacherDashboard;
       if (user.role == 'staff') return RouteNames.staffDashboard;
       return RouteNames.login;

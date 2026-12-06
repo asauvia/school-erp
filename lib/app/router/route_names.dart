@@ -46,4 +46,7 @@ class RouteNames {
   static const String staffReports = '/staff/reports';
   static const String staffLeaves = '/staff/leaves';
   static const String staffNotifications = '/staff/notifications';
+
+  // Principal section (Academics Division only)
+  static const String principalAcademics = '/principal/academics';
 }

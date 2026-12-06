@@ -67,6 +67,14 @@ class AuthCubit extends Cubit<AuthState> {
         role: 'admin',
         profileImage: 'https://i.pravatar.cc/150?img=47',
       );
+    } else if (email == 'principal@school.com' && password == '123456') {
+      matchedUser = const User(
+        id: 'PRI001',
+        name: 'Principal R.K. Mehta',
+        email: 'principal@school.com',
+        role: 'principal',
+        profileImage: 'https://i.pravatar.cc/150?img=47',
+      );
     } else if (email == 'teacher@school.com' && password == '123456') {
       matchedUser = const User(
         id: 'TCH01',
@@ -95,45 +103,6 @@ class AuthCubit extends Cubit<AuthState> {
     } else {
       emit(const AuthFailure('Invalid credentials. User not found.'));
     }
-  }
-
-  Future<void> switchRole(String role) async {
-    emit(AuthLoading());
-    await Future.delayed(const Duration(milliseconds: 300));
-    
-    User matchedUser;
-    if (role == 'admin') {
-      matchedUser = const User(
-        id: 'ADM001',
-        name: 'Principal R.K. Mehta',
-        email: 'admin@school.com',
-        role: 'admin',
-        profileImage: 'https://i.pravatar.cc/150?img=47',
-      );
-    } else if (role == 'teacher') {
-      matchedUser = const User(
-        id: 'TCH01',
-        name: 'Amit Sharma',
-        email: 'teacher@school.com',
-        role: 'teacher',
-        profileImage: 'https://i.pravatar.cc/150?img=60',
-      );
-    } else {
-      matchedUser = const User(
-        id: 'STF01',
-        name: 'Raj Accounts',
-        email: 'staff@school.com',
-        role: 'staff',
-        profileImage: 'https://i.pravatar.cc/150?img=12',
-      );
-    }
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('user_email', matchedUser.email);
-    await prefs.setString('user_role', matchedUser.role);
-    await prefs.setString('user_name', matchedUser.name);
-    await prefs.setString('user_id', matchedUser.id);
-    emit(AuthAuthenticated(matchedUser));
   }
 
   Future<void> logout() async {

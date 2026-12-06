@@ -272,6 +272,20 @@ class AppRouter {
             ),
           ],
         ),
+
+        // Principal Routes (Academics Division only)
+        ShellRoute(
+          builder: (context, state, child) {
+            return PrincipalNavigationShell(child: child);
+          },
+          routes: [
+            GoRoute(
+              path: RouteNames.principalAcademics,
+              redirect: (context, state) => RouteGuards.checkAuth(context, state.uri.path, 'principal'),
+              builder: (context, state) => const AcademicsManagementPage(),
+            ),
+          ],
+        ),
       ],
     );
   }

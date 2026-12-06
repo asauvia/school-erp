@@ -82,7 +82,19 @@ class ApiSchoolRepository implements SchoolRepository {
   Future<List<ClassEntity>> getClasses() async => [];
 
   @override
+  Future<ClassEntity> createClass(ClassEntity classEntity) async => classEntity;
+
+  @override
+  Future<ClassEntity> updateClass(ClassEntity classEntity) async => classEntity;
+
+  @override
   Future<List<SubjectEntity>> getSubjects() async => [];
+
+  @override
+  Future<SubjectEntity> createSubject(SubjectEntity subjectEntity) async => subjectEntity;
+
+  @override
+  Future<SubjectEntity> updateSubject(SubjectEntity subjectEntity) async => subjectEntity;
 
   @override
   Future<List<Attendance>> getAttendance(String className, String section, DateTime date) async => [];

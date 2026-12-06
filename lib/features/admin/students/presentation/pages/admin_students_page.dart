@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../app/router/route_names.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/teacher_access_helper.dart';
 import '../../../../../core/widgets/app_widgets.dart';
 import '../../../../../core/widgets/app_confirmation_dialog.dart';
 import '../../../../../data/dummy/dummy_models.dart';
@@ -32,10 +33,13 @@ class _AdminStudentsPageState extends State<AdminStudentsPage> {
 
   Future<void> _loadStudents() async {
     final res = await _repo.getStudents();
+    final scoped = widget.isTeacher
+        ? res.where((s) => TeacherAccessHelper.canAccessStudent(context, s)).toList()
+        : res;
     if (mounted) {
       setState(() {
-        _allStudents = res;
-        _filteredStudents = res;
+        _allStudents = scoped;
+        _filteredStudents = scoped;
         _loading = false;
       });
     }
@@ -148,7 +152,7 @@ class _AdminStudentsPageState extends State<AdminStudentsPage> {
                               return Card(
                                 margin: const EdgeInsets.only(bottom: 12),
                                 child: ListTile(
-                                  leading: CircleAvatar(backgroundImage: NetworkImage(student.profileImage)),
+                                  leading: AppAvatar(imageUrl: student.profileImage, name: student.name, radius: 20),
                                   title: Text(student.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                                   subtitle: Text('${student.className}-${student.section} | Roll: ${student.rollNumber}'),
                                   trailing: Wrap(

@@ -92,7 +92,7 @@ class _AdminStaffPageState extends State<AdminStaffPage> {
                 final staff = _staffList[idx];
                 return Card(
                   child: ListTile(
-                    leading: CircleAvatar(backgroundImage: NetworkImage(staff.profileImage)),
+                    leading: AppAvatar(imageUrl: staff.profileImage, name: staff.name, radius: 20),
                     title: Text(staff.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: Text('${staff.department} - ${staff.designation}'),
                     trailing: Row(

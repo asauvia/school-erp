@@ -22,7 +22,6 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
       appBar: AppBar(
         title: const Text('Teacher Portal'),
         actions: [
-          IconButton(icon: const Icon(Icons.developer_mode), onPressed: () => showDevRoleSwitcher(context)),
           IconButton(icon: const Icon(Icons.person_outline), onPressed: () => showProfileSheetFromLegacy(context)),
         ],
       ),
@@ -33,7 +32,7 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
           children: [
             Row(
               children: [
-                CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
+                AppAvatar(imageUrl: user.profileImage, name: user.name, radius: 24),
                 AppSpacing.horizontalMd,
                 Expanded(
                   child: Column(

@@ -211,6 +211,27 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
+              AppSpacing.horizontalSm,
+              Expanded(
+                child: InkWell(
+                  onTap: () => _fillDemo('principal@school.com', '123456'),
+                  child: Card(
+                    color: AppColors.primaryDark.withOpacity(0.05),
+                    child: const Padding(
+                      padding: EdgeInsets.all(AppSpacing.sm),
+                      child: Column(
+                        children: [
+                          Icon(Icons.collections_bookmark, color: AppColors.primaryDark),
+                          Text(
+                            'Principal',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -294,6 +315,8 @@ class _LoginPageState extends State<LoginPage> {
           if (state is AuthAuthenticated) {
             if (state.user.role == 'admin') {
               context.go(RouteNames.adminDashboard);
+            } else if (state.user.role == 'principal') {
+              context.go(RouteNames.principalAcademics);
             } else if (state.user.role == 'teacher') {
               context.go(RouteNames.teacherDashboard);
             } else if (state.user.role == 'staff') {

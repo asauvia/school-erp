@@ -46,7 +46,7 @@ class _AdminTeachersPageState extends State<AdminTeachersPage> {
                 final teacher = _teachers[idx];
                 return Card(
                   child: ListTile(
-                    leading: CircleAvatar(backgroundImage: NetworkImage(teacher.profileImage)),
+                    leading: AppAvatar(imageUrl: teacher.profileImage, name: teacher.name, radius: 20),
                     title: Text(teacher.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: Text('${teacher.qualification} | ${teacher.experience} Exp'),
                     trailing: AppStatusBadge(label: teacher.status, status: teacher.status),

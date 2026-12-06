@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/teacher_access_helper.dart';
 import '../../../../../core/widgets/app_widgets.dart';
 import '../../../../../data/dummy/dummy_models.dart';
 import '../../../bloc/teaching_cubit.dart';
@@ -50,6 +51,14 @@ class _MarkAttendancePageState extends State<MarkAttendancePage> {
   void _syncFilter() {
     final loaded = context.read<TeachingCubit>().state;
     if (loaded is TeachingLoaded) {
+      final allowedClasses = TeacherAccessHelper.assignedClassNames(context);
+      if (allowedClasses.isNotEmpty && !allowedClasses.contains(_selectedClass)) {
+        _selectedClass = allowedClasses.first;
+      }
+      final allowedSections = TeacherAccessHelper.sectionsForClass(context, _selectedClass);
+      if (allowedSections.isNotEmpty && !allowedSections.contains(_selectedSection)) {
+        _selectedSection = allowedSections.first;
+      }
       _applyFilter(loaded.students);
     }
   }
@@ -153,36 +162,54 @@ class _MarkAttendancePageState extends State<MarkAttendancePage> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: DropdownButtonFormField<String>(
-                        value: _selectedClass,
-                        decoration: const InputDecoration(labelText: 'Class'),
-                        items: data.classes
-                            .map((c) => DropdownMenuItem(
-                                  value: c.name,
-                                  child: Text(c.name),
-                                ))
-                            .toList(),
-                        onChanged: (v) {
-                          setState(() => _selectedClass = v!);
-                          _applyFilter(data.students);
-                        },
-                      ),
+                      child: Builder(builder: (context) {
+                        final allowedNames = TeacherAccessHelper.assignedClassNames(context);
+                        final availableClasses = allowedNames.isNotEmpty
+                            ? data.classes.where((c) => allowedNames.contains(c.name)).toList()
+                            : data.classes;
+                        final currentClass = availableClasses.any((c) => c.name == _selectedClass)
+                            ? _selectedClass
+                            : (availableClasses.isNotEmpty ? availableClasses.first.name : _selectedClass);
+                        return DropdownButtonFormField<String>(
+                          value: currentClass,
+                          decoration: const InputDecoration(labelText: 'Class'),
+                          items: availableClasses
+                              .map((c) => DropdownMenuItem(
+                                    value: c.name,
+                                    child: Text(c.name),
+                                  ))
+                              .toList(),
+                          onChanged: (v) {
+                            final secs = TeacherAccessHelper.sectionsForClass(context, v!);
+                            setState(() {
+                              _selectedClass = v;
+                              if (secs.isNotEmpty && !secs.contains(_selectedSection)) {
+                                _selectedSection = secs.first;
+                              }
+                            });
+                            _applyFilter(data.students);
+                          },
+                        );
+                      }),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: DropdownButtonFormField<String>(
-                        value: _selectedSection,
-                        decoration: const InputDecoration(labelText: 'Section'),
-                        items: const [
-                          DropdownMenuItem(value: 'A', child: Text('Section A')),
-                          DropdownMenuItem(value: 'B', child: Text('Section B')),
-                          DropdownMenuItem(value: 'C', child: Text('Section C')),
-                        ],
-                        onChanged: (v) {
-                          setState(() => _selectedSection = v!);
-                          _applyFilter(data.students);
-                        },
-                      ),
+                      child: Builder(builder: (context) {
+                        final allowedSections = TeacherAccessHelper.sectionsForClass(context, _selectedClass);
+                        final sections = allowedSections.isNotEmpty ? allowedSections : const ['A', 'B', 'C'];
+                        final currentSection = sections.contains(_selectedSection) ? _selectedSection : sections.first;
+                        return DropdownButtonFormField<String>(
+                          value: currentSection,
+                          decoration: const InputDecoration(labelText: 'Section'),
+                          items: sections
+                              .map((sec) => DropdownMenuItem(value: sec, child: Text('Section $sec')))
+                              .toList(),
+                          onChanged: (v) {
+                            setState(() => _selectedSection = v!);
+                            _applyFilter(data.students);
+                          },
+                        );
+                      }),
                     ),
                   ],
                 ),
@@ -249,8 +276,10 @@ class _MarkAttendancePageState extends State<MarkAttendancePage> {
                             margin: const EdgeInsets.symmetric(
                                 vertical: 5, horizontal: 8),
                             child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundImage: NetworkImage(s.profileImage),
+                              leading: AppAvatar(
+                                imageUrl: s.profileImage,
+                                name: s.name,
+                                radius: 20,
                               ),
                               title: Text(s.name,
                                   style: const TextStyle(

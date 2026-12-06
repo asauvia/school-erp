@@ -111,9 +111,47 @@ class DummySchoolRepository implements SchoolRepository {
   }
 
   @override
+  Future<ClassEntity> createClass(ClassEntity classEntity) async {
+    await _delay();
+    _db.classes.add(classEntity);
+    await addAuditLog('Principal/Admin', 'Created class: ${classEntity.name}');
+    return classEntity;
+  }
+
+  @override
+  Future<ClassEntity> updateClass(ClassEntity classEntity) async {
+    await _delay();
+    final idx = _db.classes.indexWhere((c) => c.id == classEntity.id);
+    if (idx != -1) {
+      _db.classes[idx] = classEntity;
+    }
+    await addAuditLog('Principal/Admin', 'Updated class: ${classEntity.name}');
+    return classEntity;
+  }
+
+  @override
   Future<List<SubjectEntity>> getSubjects() async {
     await _delay();
     return List.from(_db.subjects);
+  }
+
+  @override
+  Future<SubjectEntity> createSubject(SubjectEntity subjectEntity) async {
+    await _delay();
+    _db.subjects.add(subjectEntity);
+    await addAuditLog('Principal/Admin', 'Created subject: ${subjectEntity.name} (${subjectEntity.code})');
+    return subjectEntity;
+  }
+
+  @override
+  Future<SubjectEntity> updateSubject(SubjectEntity subjectEntity) async {
+    await _delay();
+    final idx = _db.subjects.indexWhere((s) => s.id == subjectEntity.id);
+    if (idx != -1) {
+      _db.subjects[idx] = subjectEntity;
+    }
+    await addAuditLog('Principal/Admin', 'Updated subject: ${subjectEntity.name} (${subjectEntity.code})');
+    return subjectEntity;
   }
 
   @override

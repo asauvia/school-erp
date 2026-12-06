@@ -15,65 +15,7 @@ import '../data/dummy/dummy_school_repository.dart';
 import '../data/dummy/school_repository.dart';
 import 'auth/presentation/bloc/auth_cubit.dart';
 
-// Dev role selector sheet helper
-void showDevRoleSwitcher(BuildContext context) {
-  if (!kDebugMode) return;
-  showModalBottomSheet(
-    context: context,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
-    ),
-    builder: (ctx) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Developer Demo Mode 🛠️',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              AppSpacing.verticalSm,
-              Text(
-                'Instantly switch active role to test dashboards.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textSecondaryLight),
-              ),
-              AppSpacing.verticalMd,
-              ListTile(
-                leading: const Icon(Icons.admin_panel_settings, color: AppColors.primary),
-                title: const Text('Switch to Admin'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  context.read<AuthCubit>().switchRole('admin');
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.menu_book, color: AppColors.secondary),
-                title: const Text('Switch to Teacher'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  context.read<AuthCubit>().switchRole('teacher');
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.engineering, color: AppColors.accent),
-                title: const Text('Switch to Staff'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  context.read<AuthCubit>().switchRole('staff');
-                },
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
-
-// Global Profile Bottom Sheet with toggle dark mode, logout & dev switcher
+// Global Profile Bottom Sheet with toggle dark mode & logout
 void showProfileSheetFromLegacy(BuildContext context) {
   final authState = context.read<AuthCubit>().state;
   final user = authState is AuthAuthenticated ? authState.user : null;
@@ -90,9 +32,10 @@ void showProfileSheetFromLegacy(BuildContext context) {
           children: [
             Row(
               children: [
-                CircleAvatar(
+                AppAvatar(
+                  imageUrl: user?.profileImage ?? '',
+                  name: user?.name ?? 'Admin',
                   radius: 36,
-                  backgroundImage: user != null ? NetworkImage(user.profileImage) : null,
                 ),
                 AppSpacing.horizontalMd,
                 Expanded(
@@ -108,18 +51,6 @@ void showProfileSheetFromLegacy(BuildContext context) {
               ],
             ),
             AppSpacing.verticalLg,
-            if (kDebugMode) ...[
-              ListTile(
-                leading: const Icon(Icons.developer_mode, color: AppColors.primary),
-                title: const Text('Developer Options'),
-                subtitle: const Text('Switch developer mock role'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  showDevRoleSwitcher(context);
-                },
-              ),
-              const Divider(),
-            ],
             ListTile(
               leading: const Icon(Icons.dark_mode_outlined),
               title: const Text('Dark Mode Toggle'),
@@ -431,6 +362,45 @@ class StaffNavigationShell extends StatelessWidget {
         ErpNavItem(label: 'Notices', icon: Icons.campaign, path: RouteNames.staffNotices),
         ErpNavItem(label: 'Reports', icon: Icons.analytics, path: RouteNames.staffReports),
         ErpNavItem(label: 'Notifications', icon: Icons.notifications, path: RouteNames.staffNotifications),
+      ],
+      child: child,
+    );
+  }
+}
+
+class PrincipalNavigationShell extends StatelessWidget {
+  final Widget child;
+  const PrincipalNavigationShell({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final mobileScaffold = Scaffold(
+      body: child,
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0,
+        onTap: (index) {
+          if (index == 0) {
+            context.go(RouteNames.principalAcademics);
+          } else {
+            showProfileSheetFromLegacy(context);
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.collections_bookmark), label: 'Academics'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
+    );
+
+    return ErpWebResponsiveShell(
+      roleLabel: 'Principal Portal',
+      mobileScaffold: mobileScaffold,
+      navItems: const [
+        ErpNavItem(
+          label: 'Academics Division',
+          icon: Icons.collections_bookmark,
+          path: RouteNames.principalAcademics,
+        ),
       ],
       child: child,
     );

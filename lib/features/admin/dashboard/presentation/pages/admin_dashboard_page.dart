@@ -25,10 +25,6 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         title: const Text('School Overview'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.developer_mode),
-            onPressed: () => showDevRoleSwitcher(context),
-          ),
-          IconButton(
             icon: const Icon(Icons.notifications_active),
             onPressed: () => context.go(RouteNames.adminNotifications),
           ),
@@ -56,7 +52,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   children: [
                     Row(
                       children: [
-                        CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
+                        AppAvatar(imageUrl: user.profileImage, name: user.name, radius: 24),
                         AppSpacing.horizontalMd,
                         Expanded(
                           child: Column(

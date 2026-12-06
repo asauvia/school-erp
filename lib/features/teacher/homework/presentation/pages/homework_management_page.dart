@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/teacher_access_helper.dart';
 import '../../../../../core/widgets/app_widgets.dart';
 import '../../../../../data/dummy/dummy_models.dart';
 import '../../../bloc/teaching_cubit.dart';
@@ -50,8 +51,15 @@ class _HomeworkManagementPageState extends State<HomeworkManagementPage>
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
     final formKey = GlobalKey<FormState>();
-    String selClass = data.classes.isNotEmpty ? data.classes.first.name : '';
-    String selSection = 'A';
+    final allowedNames = widget.isTeacher ? TeacherAccessHelper.assignedClassNames(context) : <String>{};
+    final availableClasses = (widget.isTeacher && allowedNames.isNotEmpty)
+        ? data.classes.where((c) => allowedNames.contains(c.name)).toList()
+        : data.classes;
+    String selClass = availableClasses.isNotEmpty ? availableClasses.first.name : '';
+    final initialSections = widget.isTeacher
+        ? TeacherAccessHelper.sectionsForClass(context, selClass)
+        : const ['A', 'B', 'C'];
+    String selSection = initialSections.isNotEmpty ? initialSections.first : 'A';
     String selSubject =
         data.subjects.isNotEmpty ? data.subjects.first.name : '';
     DateTime dueDate = DateTime.now().add(const Duration(days: 2));
@@ -110,30 +118,47 @@ class _HomeworkManagementPageState extends State<HomeworkManagementPage>
                           value: selClass,
                           decoration:
                               const InputDecoration(labelText: 'Class'),
-                          items: data.classes
+                          items: availableClasses
                               .map((c) => DropdownMenuItem(
                                     value: c.name,
                                     child: Text(c.name,
                                         overflow: TextOverflow.ellipsis),
                                   ))
                               .toList(),
-                          onChanged: (v) => setModal(() => selClass = v!),
+                          onChanged: (v) {
+                            final secs = widget.isTeacher
+                                ? TeacherAccessHelper.sectionsForClass(context, v!)
+                                : const ['A', 'B', 'C'];
+                            setModal(() {
+                              selClass = v!;
+                              if (secs.isNotEmpty && !secs.contains(selSection)) {
+                                selSection = secs.first;
+                              }
+                            });
+                          },
                         ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: DropdownButtonFormField<String>(
-                          value: selSection,
-                          decoration:
-                              const InputDecoration(labelText: 'Section'),
-                          items: ['A', 'B', 'C']
-                              .map((s) => DropdownMenuItem(
-                                    value: s,
-                                    child: Text('Sec $s'),
-                                  ))
-                              .toList(),
-                          onChanged: (v) => setModal(() => selSection = v!),
-                        ),
+                        child: Builder(builder: (context) {
+                          final secs = widget.isTeacher
+                              ? TeacherAccessHelper.sectionsForClass(context, selClass)
+                              : const ['A', 'B', 'C'];
+                          final sectionList = secs.isNotEmpty ? secs : const ['A', 'B', 'C'];
+                          final currentSec = sectionList.contains(selSection) ? selSection : sectionList.first;
+                          return DropdownButtonFormField<String>(
+                            value: currentSec,
+                            decoration:
+                                const InputDecoration(labelText: 'Section'),
+                            items: sectionList
+                                .map((s) => DropdownMenuItem(
+                                      value: s,
+                                      child: Text('Sec $s'),
+                                    ))
+                                .toList(),
+                            onChanged: (v) => setModal(() => selSection = v!),
+                          );
+                        }),
                       ),
                     ],
                   ),
@@ -242,14 +267,19 @@ class _HomeworkManagementPageState extends State<HomeworkManagementPage>
           return Scaffold(body: Center(child: Text(state.message)));
         }
         final data = state as TeachingLoaded;
-        final filtered = _filtered(data.homeworks);
+        final scopedHomeworks = widget.isTeacher
+            ? data.homeworks
+                .where((h) => TeacherAccessHelper.canAccessClassSection(context, h.className, h.section))
+                .toList()
+            : data.homeworks;
+        final filtered = _filtered(scopedHomeworks);
 
         // Stats
-        final active = data.homeworks.where((h) => h.status == 'Active').length;
+        final active = scopedHomeworks.where((h) => h.status == 'Active').length;
         final completed =
-            data.homeworks.where((h) => h.status == 'Completed').length;
+            scopedHomeworks.where((h) => h.status == 'Completed').length;
         final overdue =
-            data.homeworks.where((h) => h.status == 'Overdue').length;
+            scopedHomeworks.where((h) => h.status == 'Overdue').length;
 
         return Scaffold(
           appBar: AppBar(
