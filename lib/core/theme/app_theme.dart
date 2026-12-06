@@ -6,18 +6,18 @@ import 'app_colors.dart';
 class AppTheme {
   static TextTheme _buildTextTheme(Color primaryColor, Color secondaryColor) {
     return TextTheme(
-      headlineLarge: TextStyle(fontSize: kIsWeb ? 16.sp : 18.sp, fontWeight: FontWeight.bold, color: primaryColor),
-      headlineMedium: TextStyle(fontSize: kIsWeb ? 15.5.sp : 17.sp, fontWeight: FontWeight.bold, color: primaryColor),
-      headlineSmall: TextStyle(fontSize: kIsWeb ? 15.sp : 16.sp, fontWeight: FontWeight.bold, color: primaryColor),
-      titleLarge: TextStyle(fontSize: kIsWeb ? 15.sp : 16.sp, fontWeight: FontWeight.w600, color: primaryColor),
-      titleMedium: TextStyle(fontSize: kIsWeb ? 14.5.sp : 15.sp, fontWeight: FontWeight.w600, color: primaryColor),
-      titleSmall: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: primaryColor),
-      bodyLarge: TextStyle(fontSize: kIsWeb ? 14.5.sp : 15.sp, color: primaryColor),
-      bodyMedium: TextStyle(fontSize: 14.sp, color: primaryColor),
-      bodySmall: TextStyle(fontSize: kIsWeb ? 13.sp : 12.sp, color: secondaryColor),
-      labelLarge: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: primaryColor),
-      labelMedium: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500, color: secondaryColor),
-      labelSmall: TextStyle(fontSize: kIsWeb ? 13.sp : 12.sp, color: secondaryColor),
+      headlineLarge: TextStyle(fontSize: kIsWeb ? 13.5.sp : 18.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      headlineMedium: TextStyle(fontSize: kIsWeb ? 13.sp : 17.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      headlineSmall: TextStyle(fontSize: kIsWeb ? 12.5.sp : 16.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      titleLarge: TextStyle(fontSize: kIsWeb ? 12.5.sp : 16.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      titleMedium: TextStyle(fontSize: kIsWeb ? 12.sp : 15.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      titleSmall: TextStyle(fontSize: kIsWeb ? 11.5.sp : 13.5.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      bodyLarge: TextStyle(fontSize: kIsWeb ? 12.sp : 15.sp, color: primaryColor),
+      bodyMedium: TextStyle(fontSize: kIsWeb ? 11.5.sp : 14.sp, color: primaryColor),
+      bodySmall: TextStyle(fontSize: kIsWeb ? 11.sp : 12.sp, color: secondaryColor),
+      labelLarge: TextStyle(fontSize: kIsWeb ? 11.5.sp : 14.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      labelMedium: TextStyle(fontSize: kIsWeb ? 11.sp : 13.sp, fontWeight: FontWeight.w500, color: secondaryColor),
+      labelSmall: TextStyle(fontSize: kIsWeb ? 10.5.sp : 12.sp, color: secondaryColor),
     );
   }
 

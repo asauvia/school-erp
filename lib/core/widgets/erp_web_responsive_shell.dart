@@ -66,20 +66,20 @@ class ErpWebResponsiveShell extends StatelessWidget {
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
                           'assets/appicon.png',
-                          width: 38,
-                          height: 38,
+                          width: 56,
+                          height: 56,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Container(
-                            width: 38,
-                            height: 38,
+                            width: 56,
+                            height: 56,
                             decoration: BoxDecoration(
                               color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.school, color: Colors.white, size: 22),
+                            child: const Icon(Icons.school, color: Colors.white, size: 28),
                           ),
                         ),
                       ),
