@@ -135,6 +135,15 @@ class ApiSchoolRepository implements SchoolRepository {
   }
 
   @override
+  Future<List<TeacherSalary>> getTeacherSalaries() async => [];
+
+  @override
+  Future<TeacherSalary> createTeacherSalary(TeacherSalary salary) async => salary;
+
+  @override
+  Future<TeacherSalary> updateTeacherSalary(TeacherSalary salary) async => salary;
+
+  @override
   Future<List<AuditLog>> getAuditLogs() async => [];
 
   @override

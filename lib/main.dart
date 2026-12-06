@@ -5,6 +5,10 @@ import 'core/theme/app_theme.dart';
 import 'data/dummy/dummy_school_repository.dart';
 import 'features/auth/presentation/bloc/auth_cubit.dart';
 import 'features/admin/dashboard/presentation/bloc/dashboard_cubit.dart';
+import 'features/admin/students/presentation/bloc/directory_cubit.dart';
+import 'features/teacher/bloc/teaching_cubit.dart';
+import 'features/admin/bloc/admin_workflow_cubit.dart';
+import 'features/admin/bloc/system_utility_cubit.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,22 +23,35 @@ class MyApp extends StatelessWidget {
     final schoolRepository = DummySchoolRepository();
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthCubit>(
-          create: (context) => AuthCubit(),
-        ),
+        BlocProvider<AuthCubit>(create: (context) => AuthCubit()),
         BlocProvider<DashboardCubit>(
-          create: (context) => DashboardCubit(schoolRepository)..loadDashboardData(),
+          create: (context) =>
+              DashboardCubit(schoolRepository)..loadDashboardData(),
+        ),
+        BlocProvider<DirectoryCubit>(
+          create: (context) => DirectoryCubit(schoolRepository)..loadAllData(),
+        ),
+        BlocProvider<TeachingCubit>(
+          create: (context) => TeachingCubit(schoolRepository)..loadAll(),
+        ),
+        BlocProvider<AdminWorkflowCubit>(
+          create: (context) => AdminWorkflowCubit(schoolRepository)..loadAll(),
+        ),
+        BlocProvider<SystemUtilityCubit>(
+          create: (context) =>
+              SystemUtilityCubit(schoolRepository)..loadSystemData(),
         ),
       ],
       child: Builder(
         builder: (context) {
           final router = AppRouter.router(context);
           return MaterialApp.router(
-            title: 'SchoolHub',
+            title: 'VidyaOne',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
-            themeMode: ThemeMode.light, // Change to ThemeMode.system or dark if needed
+            themeMode:
+                ThemeMode.light, // Change to ThemeMode.system or dark if needed
             routerConfig: router,
           );
         },

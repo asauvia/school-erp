@@ -252,6 +252,38 @@ class DummySchoolRepository implements SchoolRepository {
   }
 
   @override
+  Future<List<TeacherSalary>> getTeacherSalaries() async {
+    await _delay();
+    return List.from(_db.teacherSalaries);
+  }
+
+  @override
+  Future<TeacherSalary> createTeacherSalary(TeacherSalary salary) async {
+    await _delay();
+    _db.teacherSalaries.insert(0, salary);
+    await addAuditLog(
+      'Admin',
+      'Generated salary for ${salary.teacherName} (${salary.month}): ₹${salary.netSalary.toStringAsFixed(0)}',
+    );
+    return salary;
+  }
+
+  @override
+  Future<TeacherSalary> updateTeacherSalary(TeacherSalary salary) async {
+    await _delay();
+    final idx = _db.teacherSalaries.indexWhere((element) => element.id == salary.id);
+    if (idx != -1) {
+      _db.teacherSalaries[idx] = salary;
+      await addAuditLog(
+        'Admin',
+        'Updated salary for ${salary.teacherName} (${salary.month}) -> ${salary.status}',
+      );
+      return salary;
+    }
+    throw Exception('Salary record not found');
+  }
+
+  @override
   Future<List<AuditLog>> getAuditLogs() async {
     await _delay();
     return List.from(_db.auditLogs);

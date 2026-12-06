@@ -42,6 +42,10 @@ abstract class SchoolRepository {
   Future<Leave> applyLeave(Leave leave);
   Future<Leave> updateLeaveStatus(String id, String status);
 
+  Future<List<TeacherSalary>> getTeacherSalaries();
+  Future<TeacherSalary> createTeacherSalary(TeacherSalary salary);
+  Future<TeacherSalary> updateTeacherSalary(TeacherSalary salary);
+
   Future<List<AuditLog>> getAuditLogs();
   Future<void> addAuditLog(String user, String action);
 }

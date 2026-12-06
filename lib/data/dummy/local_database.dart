@@ -19,6 +19,7 @@ class LocalDatabase {
   late List<Fee> fees;
   late List<Notice> notices;
   late List<Leave> leaves;
+  late List<TeacherSalary> teacherSalaries;
   late List<AuditLog> auditLogs;
 
   void _initData() {
@@ -295,7 +296,82 @@ class LocalDatabase {
       ),
     ];
 
-    // 13. Audit Logs
+    // 13. Teacher Salaries
+    teacherSalaries = [
+      TeacherSalary(
+        id: 'SAL20261201',
+        teacherId: 'TCH01',
+        teacherName: 'Amit Sharma',
+        designation: 'Senior Teacher',
+        month: 'December 2026',
+        basicSalary: 48000,
+        allowances: 7000,
+        deductions: 2500,
+        status: 'Pending',
+        paymentMode: 'Bank Transfer',
+        remarks: 'December payroll cycle',
+      ),
+      TeacherSalary(
+        id: 'SAL20261101',
+        teacherId: 'TCH01',
+        teacherName: 'Amit Sharma',
+        designation: 'Senior Teacher',
+        month: 'November 2026',
+        basicSalary: 48000,
+        allowances: 7000,
+        deductions: 2500,
+        status: 'Paid',
+        paymentMode: 'Bank Transfer',
+        transactionId: 'PAY2026110198',
+        paidDate: DateTime(2026, 11, 30),
+        remarks: 'Credited to HDFC ****4821',
+      ),
+      TeacherSalary(
+        id: 'SAL20261001',
+        teacherId: 'TCH01',
+        teacherName: 'Amit Sharma',
+        designation: 'Senior Teacher',
+        month: 'October 2026',
+        basicSalary: 48000,
+        allowances: 9000,
+        deductions: 2500,
+        status: 'Paid',
+        paymentMode: 'Bank Transfer',
+        transactionId: 'PAY2026100145',
+        paidDate: DateTime(2026, 10, 31),
+        remarks: 'Includes festival allowance',
+      ),
+      TeacherSalary(
+        id: 'SAL20261202',
+        teacherId: 'TCH02',
+        teacherName: 'Sunita Verma',
+        designation: 'HOD Science',
+        month: 'December 2026',
+        basicSalary: 58000,
+        allowances: 8500,
+        deductions: 3200,
+        status: 'Paid',
+        paymentMode: 'Bank Transfer',
+        transactionId: 'PAY2026120211',
+        paidDate: DateTime(2026, 12, 1),
+        remarks: 'Credited on time',
+      ),
+      TeacherSalary(
+        id: 'SAL20261203',
+        teacherId: 'TCH03',
+        teacherName: 'Vikram Choudhury',
+        designation: 'Teacher',
+        month: 'December 2026',
+        basicSalary: 40000,
+        allowances: 5000,
+        deductions: 1800,
+        status: 'Pending',
+        paymentMode: 'UPI',
+        remarks: 'Awaiting approval',
+      ),
+    ];
+
+    // 14. Audit Logs
     auditLogs = [
       AuditLog(
         id: 'AL01',

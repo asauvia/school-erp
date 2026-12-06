@@ -2,10 +2,35 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/admin/dashboard/presentation/pages/admin_dashboard_page.dart';
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
-import '../../features/school_screens.dart'; // We will create this dashboard/subpages bundle
+import '../../features/school_screens.dart'; 
+import '../../features/admin/dashboard/presentation/pages/admin_dashboard_page.dart';
+import '../../features/admin/students/presentation/pages/admin_students_page.dart';
+import '../../features/admin/students/presentation/pages/admin_add_student_page.dart';
+import '../../features/admin/students/presentation/pages/student_details_page.dart';
+import '../../features/admin/teachers/presentation/pages/admin_teachers_page.dart';
+import '../../features/admin/staff/presentation/pages/admin_staff_page.dart';
+import '../../features/admin/academics/presentation/pages/academics_management_page.dart';
+import '../../features/teacher/attendance/presentation/pages/mark_attendance_page.dart';
+import '../../features/teacher/attendance/presentation/pages/attendance_summary_page.dart';
+import '../../features/teacher/homework/presentation/pages/homework_management_page.dart';
+import '../../features/teacher/exams/presentation/pages/exam_management_page.dart';
+import '../../features/teacher/marks/presentation/pages/marks_management_page.dart';
+import '../../features/admin/fees/presentation/pages/fees_dashboard_page.dart';
+import '../../features/admin/salary/presentation/pages/admin_salary_page.dart';
+import '../../features/teacher/salary/presentation/pages/teacher_salary_page.dart';
+import '../../features/admin/notices/presentation/pages/notice_board_page.dart';
+import '../../features/admin/notifications/presentation/pages/notification_center_page.dart';
+import '../../features/admin/leaves/presentation/pages/leave_approval_page.dart';
+import '../../features/admin/leaves/presentation/pages/apply_leave_page.dart';
+import '../../features/admin/calendar/presentation/pages/school_calendar_page.dart';
+import '../../features/admin/reports/presentation/pages/mobile_reports_page.dart';
+import '../../features/admin/audit_logs/presentation/pages/audit_logs_page.dart';
+import '../../features/teacher/dashboard/presentation/pages/teacher_dashboard_page.dart';
+import '../../features/staff/dashboard/presentation/pages/staff_dashboard_page.dart';
 import 'route_guards.dart';
 import 'route_names.dart';
 
@@ -93,6 +118,11 @@ class AppRouter {
               builder: (context, state) => const FeesDashboardPage(isAdmin: true),
             ),
             GoRoute(
+              path: RouteNames.adminSalary,
+              redirect: (context, state) => RouteGuards.checkAuth(context, state.uri.path, 'admin'),
+              builder: (context, state) => const AdminSalaryPage(),
+            ),
+            GoRoute(
               path: RouteNames.adminNotices,
               redirect: (context, state) => RouteGuards.checkAuth(context, state.uri.path, 'admin'),
               builder: (context, state) => const NoticeBoardPage(isAdmin: true),
@@ -170,6 +200,11 @@ class AppRouter {
               path: RouteNames.teacherLeaves,
               redirect: (context, state) => RouteGuards.checkAuth(context, state.uri.path, 'teacher'),
               builder: (context, state) => const ApplyLeavePage(),
+            ),
+            GoRoute(
+              path: RouteNames.teacherSalary,
+              redirect: (context, state) => RouteGuards.checkAuth(context, state.uri.path, 'teacher'),
+              builder: (context, state) => const TeacherSalaryPage(),
             ),
             GoRoute(
               path: RouteNames.teacherNotices,

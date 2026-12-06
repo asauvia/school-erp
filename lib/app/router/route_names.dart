@@ -15,6 +15,7 @@ class RouteNames {
   static const String adminExams = '/admin/exams';
   static const String adminMarks = '/admin/marks';
   static const String adminFees = '/admin/fees';
+  static const String adminSalary = '/admin/salary';
   static const String adminNotices = '/admin/notices';
   static const String adminNotifications = '/admin/notifications';
   static const String adminLeaves = '/admin/leaves';
@@ -31,6 +32,7 @@ class RouteNames {
   static const String teacherExams = '/teacher/exams';
   static const String teacherMarks = '/teacher/marks';
   static const String teacherLeaves = '/teacher/leaves';
+  static const String teacherSalary = '/teacher/salary';
   static const String teacherNotices = '/teacher/notices';
   static const String teacherNotifications = '/teacher/notifications';
 
