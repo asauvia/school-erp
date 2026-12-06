@@ -58,23 +58,30 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       children: [
                         CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
                         AppSpacing.horizontalMd,
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Good Morning, Admin 👋', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-                            const Text('Session 2026 - 27 (Active)', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Good Morning, Admin 👋',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                              const Text('Session 2026 - 27 (Active)', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                     AppSpacing.verticalMd,
-                    GridView.count(
+                    GridView(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                      childAspectRatio: 1.4,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: MediaQuery.of(context).size.width >= 1150 ? 4 : 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        mainAxisExtent: 114,
+                      ),
                       children: [
                         AppStatCard(title: 'Students', value: '${state.students.length}', icon: Icons.school, color: AppColors.primary),
                         AppStatCard(title: 'Teachers', value: '${state.teachers.length}', icon: Icons.people, color: AppColors.secondary),

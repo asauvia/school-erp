@@ -35,12 +35,17 @@ class _StaffDashboardPageState extends State<StaffDashboardPage> {
               children: [
                 CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
                 AppSpacing.horizontalMd,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Good Morning, Raj 👋', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-                    const Text('Department: Accounts | Accountant', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Good Morning, Raj 👋',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                      const Text('Department: Accounts | Accountant', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
+                    ],
+                  ),
                 ),
               ],
             ),

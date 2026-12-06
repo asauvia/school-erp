@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../app/router/route_names.dart';
 import '../core/theme/app_colors.dart';
+import '../core/widgets/erp_web_responsive_shell.dart';
 import '../core/widgets/app_widgets.dart';
 import '../core/widgets/app_confirmation_dialog.dart';
 import '../data/dummy/dummy_models.dart';
@@ -264,7 +265,7 @@ class AdminNavigationShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
-    return Scaffold(
+    final mobileScaffold = Scaffold(
       body: child,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _getSelectedIndex(location),
@@ -278,6 +279,28 @@ class AdminNavigationShell extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
+    );
+
+    return ErpWebResponsiveShell(
+      roleLabel: 'Admin Portal',
+      mobileScaffold: mobileScaffold,
+      navItems: const [
+        ErpNavItem(label: 'Dashboard', icon: Icons.dashboard, path: RouteNames.adminDashboard),
+        ErpNavItem(label: 'Students', icon: Icons.school, path: RouteNames.adminStudents),
+        ErpNavItem(label: 'Teachers', icon: Icons.people, path: RouteNames.adminTeachers),
+        ErpNavItem(label: 'Staff', icon: Icons.badge, path: RouteNames.adminStaff),
+        ErpNavItem(label: 'Teacher Salary', icon: Icons.account_balance_wallet, path: RouteNames.adminSalary),
+        ErpNavItem(label: 'Fees', icon: Icons.payment, path: RouteNames.adminFees),
+        ErpNavItem(label: 'Academics', icon: Icons.collections_bookmark, path: RouteNames.adminAcademics),
+        ErpNavItem(label: 'Attendance', icon: Icons.check_circle_outline, path: RouteNames.adminAttendance),
+        ErpNavItem(label: 'Leaves', icon: Icons.event_busy, path: RouteNames.adminLeaves),
+        ErpNavItem(label: 'Notices', icon: Icons.campaign, path: RouteNames.adminNotices),
+        ErpNavItem(label: 'Calendar', icon: Icons.calendar_month, path: RouteNames.adminCalendar),
+        ErpNavItem(label: 'Reports', icon: Icons.analytics, path: RouteNames.adminReports),
+        ErpNavItem(label: 'Audit Logs', icon: Icons.security, path: RouteNames.adminAuditLogs),
+        ErpNavItem(label: 'Notifications', icon: Icons.notifications, path: RouteNames.adminNotifications),
+      ],
+      child: child,
     );
   }
 }
@@ -313,7 +336,7 @@ class TeacherNavigationShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
-    return Scaffold(
+    final mobileScaffold = Scaffold(
       body: child,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _getSelectedIndex(location),
@@ -326,6 +349,25 @@ class TeacherNavigationShell extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.campaign), label: 'Notices'),
         ],
       ),
+    );
+
+    return ErpWebResponsiveShell(
+      roleLabel: 'Teacher Portal',
+      mobileScaffold: mobileScaffold,
+      navItems: const [
+        ErpNavItem(label: 'Dashboard', icon: Icons.dashboard, path: RouteNames.teacherDashboard),
+        ErpNavItem(label: 'My Classes', icon: Icons.class_, path: RouteNames.teacherClasses),
+        ErpNavItem(label: 'Students', icon: Icons.people, path: RouteNames.teacherStudents),
+        ErpNavItem(label: 'Attendance', icon: Icons.check_circle_outline, path: RouteNames.teacherAttendance),
+        ErpNavItem(label: 'Homework', icon: Icons.assignment, path: RouteNames.teacherHomework),
+        ErpNavItem(label: 'Exams', icon: Icons.quiz, path: RouteNames.teacherExams),
+        ErpNavItem(label: 'Marks', icon: Icons.edit_note, path: RouteNames.teacherMarks),
+        ErpNavItem(label: 'My Salary', icon: Icons.account_balance_wallet, path: RouteNames.teacherSalary),
+        ErpNavItem(label: 'Leaves', icon: Icons.event_busy, path: RouteNames.teacherLeaves),
+        ErpNavItem(label: 'Notices', icon: Icons.campaign, path: RouteNames.teacherNotices),
+        ErpNavItem(label: 'Notifications', icon: Icons.notifications, path: RouteNames.teacherNotifications),
+      ],
+      child: child,
     );
   }
 }
@@ -361,7 +403,7 @@ class StaffNavigationShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
-    return Scaffold(
+    final mobileScaffold = Scaffold(
       body: child,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _getSelectedIndex(location),
@@ -374,6 +416,23 @@ class StaffNavigationShell extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.analytics), label: 'Reports'),
         ],
       ),
+    );
+
+    return ErpWebResponsiveShell(
+      roleLabel: 'Staff Portal',
+      mobileScaffold: mobileScaffold,
+      navItems: const [
+        ErpNavItem(label: 'Dashboard', icon: Icons.dashboard, path: RouteNames.staffDashboard),
+        ErpNavItem(label: 'Students', icon: Icons.people, path: RouteNames.staffStudents),
+        ErpNavItem(label: 'Admissions', icon: Icons.person_add, path: RouteNames.staffAdmissions),
+        ErpNavItem(label: 'Fees', icon: Icons.payment, path: RouteNames.staffFees),
+        ErpNavItem(label: 'Attendance', icon: Icons.check_circle_outline, path: RouteNames.staffAttendance),
+        ErpNavItem(label: 'Leaves', icon: Icons.event_busy, path: RouteNames.staffLeaves),
+        ErpNavItem(label: 'Notices', icon: Icons.campaign, path: RouteNames.staffNotices),
+        ErpNavItem(label: 'Reports', icon: Icons.analytics, path: RouteNames.staffReports),
+        ErpNavItem(label: 'Notifications', icon: Icons.notifications, path: RouteNames.staffNotifications),
+      ],
+      child: child,
     );
   }
 }

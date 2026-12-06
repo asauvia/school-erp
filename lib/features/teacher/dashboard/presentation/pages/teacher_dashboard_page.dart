@@ -35,23 +35,30 @@ class _TeacherDashboardPageState extends State<TeacherDashboardPage> {
               children: [
                 CircleAvatar(radius: 24, backgroundImage: NetworkImage(user.profileImage)),
                 AppSpacing.horizontalMd,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Good Morning, Amit 👋', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-                    const Text('Mathematics Teacher | Academics', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Good Morning, Amit 👋',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                      const Text('Mathematics Teacher | Academics', style: TextStyle(fontSize: 12, color: AppColors.textSecondaryLight)),
+                    ],
+                  ),
                 ),
               ],
             ),
             AppSpacing.verticalMd,
-            GridView.count(
+            GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.4,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: MediaQuery.of(context).size.width >= 1150 ? 4 : 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                mainAxisExtent: 114,
+              ),
               children: const [
                 AppStatCard(title: 'My Classes', value: '4', icon: Icons.class_, color: AppColors.primary),
                 AppStatCard(title: 'Total Students', value: '148', icon: Icons.people, color: AppColors.secondary),

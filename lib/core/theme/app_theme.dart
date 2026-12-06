@@ -1,13 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:sizer/sizer.dart';
 import 'app_colors.dart';
 
 class AppTheme {
+  static TextTheme _buildTextTheme(Color primaryColor, Color secondaryColor) {
+    return TextTheme(
+      headlineLarge: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      headlineMedium: TextStyle(fontSize: 17.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      headlineSmall: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: primaryColor),
+      titleLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      titleMedium: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      titleSmall: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      bodyLarge: TextStyle(fontSize: 15.sp, color: primaryColor),
+      bodyMedium: TextStyle(fontSize: 14.sp, color: primaryColor),
+      bodySmall: TextStyle(fontSize: 12.sp, color: secondaryColor),
+      labelLarge: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: primaryColor),
+      labelMedium: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500, color: secondaryColor),
+      labelSmall: TextStyle(fontSize: 12.sp, color: secondaryColor),
+    );
+  }
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.backgroundLight,
+      textTheme: _buildTextTheme(AppColors.textPrimaryLight, AppColors.textSecondaryLight),
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.secondary,
@@ -80,6 +99,7 @@ class AppTheme {
       brightness: Brightness.dark,
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.backgroundDark,
+      textTheme: _buildTextTheme(AppColors.textPrimaryDark, AppColors.textSecondaryDark),
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
         secondary: AppColors.secondary,

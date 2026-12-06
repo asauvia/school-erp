@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sizer/sizer.dart';
 import 'app/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'data/dummy/dummy_school_repository.dart';
@@ -45,14 +46,18 @@ class MyApp extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final router = AppRouter.router(context);
-          return MaterialApp.router(
-            title: 'VidyaOne',
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
-            themeMode:
-                ThemeMode.light, // Change to ThemeMode.system or dark if needed
-            routerConfig: router,
+          return Sizer(
+            builder: (context, orientation, screenType) {
+              return MaterialApp.router(
+                title: 'VidyaOne',
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.lightTheme,
+                darkTheme: AppTheme.darkTheme,
+                themeMode:
+                    ThemeMode.light, // Change to ThemeMode.system or dark if needed
+                routerConfig: router,
+              );
+            },
           );
         },
       ),
