@@ -34,13 +34,17 @@ class _LoginPageState extends State<LoginPage> {
   void _submitLogin() {
     if (_formKey.currentState!.validate()) {
       context.read<AuthCubit>().login(
-            _emailController.text.trim(),
-            _passwordController.text.trim(),
-          );
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
+      );
     }
   }
 
-  Widget _buildFormContent(BuildContext context, bool isLoading, {bool isDesktop = false}) {
+  Widget _buildFormContent(
+    BuildContext context,
+    bool isLoading, {
+    bool isDesktop = false,
+  }) {
     return Form(
       key: _formKey,
       child: Column(
@@ -66,35 +70,35 @@ class _LoginPageState extends State<LoginPage> {
             AppSpacing.verticalMd,
             Center(
               child: Text(
-                'VidyaOne',
+                'VidyaOne Sphere',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
               ),
             ),
             Center(
               child: Text(
                 'Smart School Management',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondaryLight,
-                    ),
+                  color: AppColors.textSecondaryLight,
+                ),
               ),
             ),
             AppSpacing.verticalXl,
           ],
           Text(
             'Welcome Back 👋',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
           ),
           AppSpacing.verticalXs,
           Text(
             'Manage your school smarter and faster.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondaryLight,
-                ),
+              color: AppColors.textSecondaryLight,
+            ),
           ),
           AppSpacing.verticalLg,
           AppTextField(
@@ -116,7 +120,8 @@ class _LoginPageState extends State<LoginPage> {
               icon: Icon(
                 _obscurePassword ? Icons.visibility_off : Icons.visibility,
               ),
-              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
             ),
             validator: (val) => (val == null || val.length < 6)
                 ? 'Password must be at least 6 characters'
@@ -133,9 +138,9 @@ class _LoginPageState extends State<LoginPage> {
           AppSpacing.verticalSm,
           Text(
             'Demo Accounts',
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           AppSpacing.verticalSm,
           Row(
@@ -150,8 +155,14 @@ class _LoginPageState extends State<LoginPage> {
                       padding: EdgeInsets.all(AppSpacing.sm),
                       child: Column(
                         children: [
-                          Icon(Icons.admin_panel_settings, color: AppColors.primary),
-                          Text('Admin', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Icon(
+                            Icons.admin_panel_settings,
+                            color: AppColors.primary,
+                          ),
+                          Text(
+                            'Admin',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                     ),
@@ -169,7 +180,10 @@ class _LoginPageState extends State<LoginPage> {
                       child: Column(
                         children: [
                           Icon(Icons.menu_book, color: AppColors.secondary),
-                          Text('Teacher', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text(
+                            'Teacher',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                     ),
@@ -187,7 +201,10 @@ class _LoginPageState extends State<LoginPage> {
                       child: Column(
                         children: [
                           Icon(Icons.engineering, color: AppColors.accent),
-                          Text('Staff', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text(
+                            'Staff',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                     ),
@@ -344,7 +361,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           const SizedBox(width: 14),
                           const Text(
-                            'VidyaOne ERP',
+                            'VidyaOne Sphere ERP',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 24,
@@ -416,7 +433,11 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             ],
                           ),
-                          child: _buildFormContent(context, isLoading, isDesktop: true),
+                          child: _buildFormContent(
+                            context,
+                            isLoading,
+                            isDesktop: true,
+                          ),
                         ),
                       ),
                     ),

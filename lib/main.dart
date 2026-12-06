@@ -49,12 +49,12 @@ class MyApp extends StatelessWidget {
           return Sizer(
             builder: (context, orientation, screenType) {
               return MaterialApp.router(
-                title: 'VidyaOne',
+                title: 'VidyaOne Sphere',
                 debugShowCheckedModeBanner: false,
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,
-                themeMode:
-                    ThemeMode.light, // Change to ThemeMode.system or dark if needed
+                themeMode: ThemeMode
+                    .light, // Change to ThemeMode.system or dark if needed
                 routerConfig: router,
               );
             },

@@ -44,7 +44,9 @@ class ErpWebResponsiveShell extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      backgroundColor: isDark
+          ? AppColors.backgroundDark
+          : AppColors.backgroundLight,
       body: Row(
         children: [
           // Left Sidebar
@@ -79,7 +81,11 @@ class ErpWebResponsiveShell extends StatelessWidget {
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.school, color: Colors.white, size: 28),
+                            child: const Icon(
+                              Icons.school,
+                              color: Colors.white,
+                              size: 28,
+                            ),
                           ),
                         ),
                       ),
@@ -88,8 +94,11 @@ class ErpWebResponsiveShell extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'VidyaOne',
-                            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                            'VidyaOne Sphere',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           Text(
                             roleLabel,
@@ -129,7 +138,10 @@ class ErpWebResponsiveShell extends StatelessWidget {
                             borderRadius: AppRadius.radiusMd,
                             onTap: () => context.go(item.path),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 10,
+                              ),
                               child: Row(
                                 children: [
                                   Icon(
@@ -137,7 +149,9 @@ class ErpWebResponsiveShell extends StatelessWidget {
                                     size: 19,
                                     color: isSelected
                                         ? AppColors.primary
-                                        : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                                        : (isDark
+                                              ? AppColors.textSecondaryDark
+                                              : AppColors.textSecondaryLight),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -145,10 +159,14 @@ class ErpWebResponsiveShell extends StatelessWidget {
                                       item.label,
                                       style: TextStyle(
                                         fontSize: 14,
-                                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                        fontWeight: isSelected
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
                                         color: isSelected
                                             ? AppColors.primary
-                                            : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+                                            : (isDark
+                                                  ? AppColors.textPrimaryDark
+                                                  : AppColors.textPrimaryLight),
                                       ),
                                     ),
                                   ),
@@ -165,16 +183,21 @@ class ErpWebResponsiveShell extends StatelessWidget {
                 // Bottom User Card + Actions
                 BlocBuilder<AuthCubit, AuthState>(
                   builder: (context, authState) {
-                    if (authState is! AuthAuthenticated) return const SizedBox.shrink();
+                    if (authState is! AuthAuthenticated)
+                      return const SizedBox.shrink();
                     final user = authState.user;
                     return Container(
                       margin: const EdgeInsets.all(12),
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+                        color: isDark
+                            ? AppColors.backgroundDark
+                            : AppColors.backgroundLight,
                         borderRadius: AppRadius.radiusMd,
                         border: Border.all(
-                          color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                          color: isDark
+                              ? AppColors.borderDark
+                              : AppColors.borderLight,
                         ),
                       ),
                       child: Row(
@@ -190,13 +213,19 @@ class ErpWebResponsiveShell extends StatelessWidget {
                               children: [
                                 Text(
                                   user.name,
-                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 Text(
                                   user.role.toUpperCase(),
-                                  style: const TextStyle(fontSize: 10, color: AppColors.textSecondaryLight),
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: AppColors.textSecondaryLight,
+                                  ),
                                 ),
                               ],
                             ),
@@ -208,8 +237,13 @@ class ErpWebResponsiveShell extends StatelessWidget {
                           ),
                           IconButton(
                             tooltip: 'Logout',
-                            icon: const Icon(Icons.logout, size: 18, color: AppColors.error),
-                            onPressed: () => showProfileSheetFromLegacy(context),
+                            icon: const Icon(
+                              Icons.logout,
+                              size: 18,
+                              color: AppColors.error,
+                            ),
+                            onPressed: () =>
+                                showProfileSheetFromLegacy(context),
                           ),
                         ],
                       ),
@@ -226,7 +260,9 @@ class ErpWebResponsiveShell extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1240),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
                   child: child,
                 ),
               ),

@@ -79,14 +79,10 @@ class _SplashPageState extends State<SplashPage>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset(
-                      'assets/appicon.png',
-                      height: 100,
-                      width: 100,
-                    ),
+                    Image.asset('assets/appicon.png', height: 100, width: 100),
                     const SizedBox(height: 16),
                     const Text(
-                      'VidyaOne',
+                      'VidyaOne Sphere',
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
