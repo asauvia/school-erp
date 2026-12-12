@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:sizer/sizer.dart';
 import 'app/router/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -13,6 +14,7 @@ import 'features/admin/bloc/system_utility_cubit.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  usePathUrlStrategy();
   runApp(const MyApp());
 }
 

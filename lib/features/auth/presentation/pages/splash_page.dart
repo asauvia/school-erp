@@ -44,10 +44,17 @@ class _SplashPageState extends State<SplashPage>
     await Future.delayed(const Duration(milliseconds: 1800));
     if (!mounted) return;
 
+    if (Uri.base.path.contains('privacy-policy')) {
+      context.go(RouteNames.privacyPolicy);
+      return;
+    }
+
     final authState = context.read<AuthCubit>().state;
     if (authState is AuthAuthenticated) {
       if (authState.user.role == 'admin') {
         context.go(RouteNames.adminDashboard);
+      } else if (authState.user.role == 'principal') {
+        context.go(RouteNames.principalAcademics);
       } else if (authState.user.role == 'teacher') {
         context.go(RouteNames.teacherDashboard);
       } else if (authState.user.role == 'staff') {
