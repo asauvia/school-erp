@@ -49,4 +49,7 @@ class RouteNames {
 
   // Principal section (Academics Division only)
   static const String principalAcademics = '/principal/academics';
+
+  // Legal / Public
+  static const String privacyPolicy = '/privacy-policy';
 }

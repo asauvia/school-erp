@@ -62,6 +62,15 @@ void showProfileSheetFromLegacy(BuildContext context) {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: const Text('Privacy Policy'),
+              subtitle: const Text('View data & privacy terms'),
+              onTap: () {
+                Navigator.pop(ctx);
+                context.push(RouteNames.privacyPolicy);
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.logout, color: AppColors.error),
               title: const Text('Sign Out', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.bold)),
               onTap: () {

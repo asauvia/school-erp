@@ -6,6 +6,7 @@ import '../../features/admin/dashboard/presentation/pages/admin_dashboard_page.d
 import '../../features/auth/presentation/bloc/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
+import '../../features/legal/presentation/pages/privacy_policy_page.dart';
 import '../../features/school_screens.dart'; 
 import '../../features/admin/dashboard/presentation/pages/admin_dashboard_page.dart';
 import '../../features/admin/students/presentation/pages/admin_students_page.dart';
@@ -46,6 +47,10 @@ class AppRouter {
         GoRoute(
           path: RouteNames.login,
           builder: (context, state) => const LoginPage(),
+        ),
+        GoRoute(
+          path: RouteNames.privacyPolicy,
+          builder: (context, state) => const PrivacyPolicyPage(),
         ),
 
         // Admin Routes
