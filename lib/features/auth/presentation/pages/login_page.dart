@@ -70,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
             AppSpacing.verticalMd,
             Center(
               child: Text(
-                'VidyaOne Sphere',
+                'VidyaSphere',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
@@ -221,7 +221,10 @@ class _LoginPageState extends State<LoginPage> {
                       padding: EdgeInsets.all(AppSpacing.sm),
                       child: Column(
                         children: [
-                          Icon(Icons.collections_bookmark, color: AppColors.primaryDark),
+                          Icon(
+                            Icons.collections_bookmark,
+                            color: AppColors.primaryDark,
+                          ),
                           Text(
                             'Principal',
                             style: TextStyle(fontWeight: FontWeight.bold),
@@ -384,7 +387,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           const SizedBox(width: 14),
                           const Text(
-                            'VidyaOne Sphere ERP',
+                            'VidyaSphere ERP',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 24,

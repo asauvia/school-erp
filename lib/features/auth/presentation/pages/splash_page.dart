@@ -82,7 +82,7 @@ class _SplashPageState extends State<SplashPage>
                     Image.asset('assets/appicon.png', height: 100, width: 100),
                     const SizedBox(height: 16),
                     const Text(
-                      'VidyaOne Sphere',
+                      'VidyaSphere',
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,

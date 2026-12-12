@@ -76,7 +76,11 @@ class ErpWebResponsiveShell extends StatelessWidget {
                             color: AppColors.primary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(Icons.badge_rounded, color: AppColors.primary, size: 24),
+                          child: const Icon(
+                            Icons.badge_rounded,
+                            color: AppColors.primary,
+                            size: 24,
+                          ),
                         )
                       else
                         ClipRRect(
@@ -107,7 +111,9 @@ class ErpWebResponsiveShell extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              roleLabel == 'Staff Portal' ? 'Accounts & Staff' : 'VidyaOne Sphere',
+                              roleLabel == 'Staff Portal'
+                                  ? 'Accounts & Staff'
+                                  : 'VidyaSphere',
                               style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.bold,
